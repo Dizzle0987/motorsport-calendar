@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T07:56:01+00:00",
+  "updated_at": "2026-11-28T20:11:30+00:00",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -8876,7 +8876,7 @@
       "country": "Spain",
       "start": "2026-11-28T10:10+01:00",
       "end": "2026-11-28T10:40+01:00",
-      "status": "programmata",
+      "status": "conclusa",
       "source_sport": "MotoGP.com",
       "source_sport_url": "https://www.motogp.com/en/calendar/2026/event/Valencia/6ad2859f-51c4-459e-9714-338814e7537f",
       "source_time": "MotoGP.com API ufficiale",
@@ -8894,7 +8894,7 @@
         "Conflitto con MotoGP.com API ufficiale: 2026-11-28T10:10+01:00"
       ],
       "notes": "",
-      "sequence": 7,
+      "sequence": 8,
       "enabled": true,
       "stable_key": null,
       "uid": "ac0ec1f7ba2dac524bd6d803@motorsport-calendar"
@@ -8908,13 +8908,13 @@
       "country": "Spain",
       "start": "2026-11-28T10:50+01:00",
       "end": "2026-11-28T11:05+01:00",
-      "status": "programmata",
+      "status": "conclusa",
       "source_sport": "MotoGP.com",
       "source_sport_url": "https://www.motogp.com/en/calendar/2026/event/Valencia/6ad2859f-51c4-459e-9714-338814e7537f",
       "source_time": "MotoGP.com API ufficiale",
       "source_time_url": "https://www.motogp.com/en/calendar/2026/event/Valencia/6ad2859f-51c4-459e-9714-338814e7537f",
       "broadcaster_at": "ServusTV / ServusTV On",
-      "broadcaster_at_url": "https://www.servustv.com/de/epg",
+      "broadcaster_at_url": "https://www.tvinfo.de/tv-programm/servustv/28.11.2026",
       "broadcast_type_at": "diretta",
       "broadcast_time_at": "dalle 10:40",
       "broadcaster_it": "TV8",
@@ -8926,7 +8926,7 @@
         "Conflitto con MotoGP.com API ufficiale: 2026-11-28T10:50+01:00"
       ],
       "notes": "",
-      "sequence": 10,
+      "sequence": 11,
       "enabled": true,
       "stable_key": null,
       "uid": "a4372fca1c96a902d7728dca@motorsport-calendar"
@@ -8940,13 +8940,13 @@
       "country": "Spain",
       "start": "2026-11-28T11:15+01:00",
       "end": "2026-11-28T11:30+01:00",
-      "status": "programmata",
+      "status": "conclusa",
       "source_sport": "MotoGP.com",
       "source_sport_url": "https://www.motogp.com/en/calendar/2026/event/Valencia/6ad2859f-51c4-459e-9714-338814e7537f",
       "source_time": "MotoGP.com API ufficiale",
       "source_time_url": "https://www.motogp.com/en/calendar/2026/event/Valencia/6ad2859f-51c4-459e-9714-338814e7537f",
       "broadcaster_at": "ServusTV / ServusTV On",
-      "broadcaster_at_url": "https://www.servustv.com/de/epg",
+      "broadcaster_at_url": "https://www.tvinfo.de/tv-programm/servustv/28.11.2026",
       "broadcast_type_at": "diretta",
       "broadcast_time_at": "dalle 10:40",
       "broadcaster_it": "TV8",
@@ -8958,7 +8958,7 @@
         "Conflitto con MotoGP.com API ufficiale: 2026-11-28T11:15+01:00"
       ],
       "notes": "",
-      "sequence": 10,
+      "sequence": 11,
       "enabled": true,
       "stable_key": null,
       "uid": "fccf21b867dbdf10c1811dfd@motorsport-calendar"
@@ -8972,7 +8972,7 @@
       "country": "Spain",
       "start": "2026-11-28T15:00+01:00",
       "end": null,
-      "status": "programmata",
+      "status": "conclusa",
       "source_sport": "MotoGP.com",
       "source_sport_url": "https://www.motogp.com/en/calendar/2026/event/Valencia/6ad2859f-51c4-459e-9714-338814e7537f",
       "source_time": "MotoGP.com API ufficiale",
@@ -8990,7 +8990,7 @@
         "Conflitto con MotoGP.com API ufficiale: 2026-11-28T15:00+01:00"
       ],
       "notes": "",
-      "sequence": 10,
+      "sequence": 11,
       "enabled": true,
       "stable_key": null,
       "uid": "3e0b0031b8d162dfb54e3210@motorsport-calendar"
@@ -9003,12 +9003,12 @@
       "location": "Lusail",
       "country": "Qatar",
       "start": "2026-11-28T15:30+01:00",
-      "end": "2026-11-28T16:30+01:00",
+      "end": null,
       "status": "programmata",
       "source_sport": "Formula1.com",
       "source_sport_url": "https://www.formula1.com/en/racing/2026/qatar",
-      "source_time": "Formula1.com",
-      "source_time_url": "https://www.formula1.com/en/racing/2026/qatar",
+      "source_time": "Jolpica/Ergast (fallback strutturato)",
+      "source_time_url": "https://api.jolpi.ca/ergast/f1/2026.json",
       "broadcaster_at": "ServusTV / ServusTV On",
       "broadcaster_at_url": "https://www.tvinfo.de/tv-programm/servustv/28.11.2026",
       "broadcast_type_at": "diretta",
@@ -9018,12 +9018,11 @@
       "broadcast_type_it": "diretta",
       "broadcast_time_it": "dalle 15:15",
       "conflicts": [
-        "Conflitto con Jolpica/Ergast (fallback strutturato): 2026-11-28T15:30+01:00",
         "Conflitto con Formula1.com (solo data; ora non pubblicata): 2026-11-28",
         "Conflitto con Formula1.com: 2026-11-28T15:30+01:00"
       ],
       "notes": "",
-      "sequence": 9,
+      "sequence": 10,
       "enabled": true,
       "stable_key": null,
       "uid": "56944775e680c16f642e9e14@motorsport-calendar"
@@ -9036,12 +9035,12 @@
       "location": "Lusail",
       "country": "Qatar",
       "start": "2026-11-28T19:00+01:00",
-      "end": "2026-11-28T20:00+01:00",
+      "end": null,
       "status": "programmata",
       "source_sport": "Formula1.com",
       "source_sport_url": "https://www.formula1.com/en/racing/2026/qatar",
-      "source_time": "Formula1.com",
-      "source_time_url": "https://www.formula1.com/en/racing/2026/qatar",
+      "source_time": "Jolpica/Ergast (fallback strutturato)",
+      "source_time_url": "https://api.jolpi.ca/ergast/f1/2026.json",
       "broadcaster_at": "ServusTV / ServusTV On",
       "broadcaster_at_url": "https://www.tvinfo.de/tv-programm/servustv/28.11.2026",
       "broadcast_type_at": "diretta",
@@ -9051,12 +9050,11 @@
       "broadcast_type_it": "diretta",
       "broadcast_time_it": "dalle 18:30",
       "conflicts": [
-        "Conflitto con Jolpica/Ergast (fallback strutturato): 2026-11-28T19:00+01:00",
         "Conflitto con Formula1.com (solo data; ora non pubblicata): 2026-11-28",
         "Conflitto con Formula1.com: 2026-11-28T19:00+01:00"
       ],
       "notes": "",
-      "sequence": 9,
+      "sequence": 10,
       "enabled": true,
       "stable_key": null,
       "uid": "70122154886ccf64fcda09f0@motorsport-calendar"
