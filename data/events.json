@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T07:34:29+00:00",
+  "updated_at": "2026-11-29T20:36:38+00:00",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -9068,7 +9068,7 @@
       "country": "Spain",
       "start": "2026-11-29T09:40+01:00",
       "end": "2026-11-29T09:50+01:00",
-      "status": "programmata",
+      "status": "conclusa",
       "source_sport": "MotoGP.com",
       "source_sport_url": "https://www.motogp.com/en/calendar/2026/event/Valencia/6ad2859f-51c4-459e-9714-338814e7537f",
       "source_time": "MotoGP.com API ufficiale",
@@ -9086,7 +9086,7 @@
         "Conflitto con MotoGP.com API ufficiale: 2026-11-29T09:40+01:00"
       ],
       "notes": "",
-      "sequence": 7,
+      "sequence": 8,
       "enabled": true,
       "stable_key": null,
       "uid": "cec2b7cc6ba259ba63d3a76e@motorsport-calendar"
@@ -9100,7 +9100,7 @@
       "country": "Spain",
       "start": "2026-11-29T14:00+01:00",
       "end": null,
-      "status": "programmata",
+      "status": "conclusa",
       "source_sport": "MotoGP.com",
       "source_sport_url": "https://www.motogp.com/en/calendar/2026/event/Valencia/6ad2859f-51c4-459e-9714-338814e7537f",
       "source_time": "MotoGP.com API ufficiale",
@@ -9118,7 +9118,7 @@
         "Conflitto con MotoGP.com API ufficiale: 2026-11-29T14:00+01:00"
       ],
       "notes": "",
-      "sequence": 10,
+      "sequence": 11,
       "enabled": true,
       "stable_key": null,
       "uid": "d266d457d062428e019ca7d0@motorsport-calendar"
@@ -9135,8 +9135,8 @@
       "status": "programmata",
       "source_sport": "Formula1.com",
       "source_sport_url": "https://www.formula1.com/en/racing/2026/qatar",
-      "source_time": "Formula1.com",
-      "source_time_url": "https://www.formula1.com/en/racing/2026/qatar",
+      "source_time": "Jolpica/Ergast (fallback strutturato)",
+      "source_time_url": "https://api.jolpi.ca/ergast/f1/2026.json",
       "broadcaster_at": "ServusTV / ServusTV On",
       "broadcaster_at_url": "https://www.tvinfo.de/tv-programm/servustv/29.11.2026",
       "broadcast_type_at": "diretta",
