@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-28T20:11:30+00:00",
+  "updated_at": "2026-11-29T07:34:29+00:00",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -8917,16 +8917,16 @@
       "broadcaster_at_url": "https://www.tvinfo.de/tv-programm/servustv/28.11.2026",
       "broadcast_type_at": "diretta",
       "broadcast_time_at": "dalle 10:40",
-      "broadcaster_it": "TV8",
-      "broadcaster_it_url": "https://www.tv8.it/programmazione",
+      "broadcaster_it": "Sky Sport MotoGP / NOW",
+      "broadcaster_it_url": "https://sport.sky.it/motogp/calendario",
       "broadcast_type_it": "diretta",
-      "broadcast_time_it": "dalle 10:45",
+      "broadcast_time_it": "",
       "conflicts": [
         "Conflitto con MotoGP.com (solo data; ora non pubblicata): 2026-11-28",
         "Conflitto con MotoGP.com API ufficiale: 2026-11-28T10:50+01:00"
       ],
       "notes": "",
-      "sequence": 11,
+      "sequence": 12,
       "enabled": true,
       "stable_key": null,
       "uid": "a4372fca1c96a902d7728dca@motorsport-calendar"
@@ -8949,16 +8949,16 @@
       "broadcaster_at_url": "https://www.tvinfo.de/tv-programm/servustv/28.11.2026",
       "broadcast_type_at": "diretta",
       "broadcast_time_at": "dalle 10:40",
-      "broadcaster_it": "TV8",
-      "broadcaster_it_url": "https://www.tv8.it/programmazione",
+      "broadcaster_it": "Sky Sport MotoGP / NOW",
+      "broadcaster_it_url": "https://sport.sky.it/motogp/calendario",
       "broadcast_type_it": "diretta",
-      "broadcast_time_it": "dalle 10:45",
+      "broadcast_time_it": "",
       "conflicts": [
         "Conflitto con MotoGP.com (solo data; ora non pubblicata): 2026-11-28",
         "Conflitto con MotoGP.com API ufficiale: 2026-11-28T11:15+01:00"
       ],
       "notes": "",
-      "sequence": 11,
+      "sequence": 12,
       "enabled": true,
       "stable_key": null,
       "uid": "fccf21b867dbdf10c1811dfd@motorsport-calendar"
@@ -8981,16 +8981,16 @@
       "broadcaster_at_url": "https://www.tvinfo.de/tv-programm/servustv/28.11.2026",
       "broadcast_type_at": "diretta",
       "broadcast_time_at": "dalle 14:25",
-      "broadcaster_it": "TV8",
-      "broadcaster_it_url": "https://www.tv8.it/programmazione",
+      "broadcaster_it": "Sky Sport MotoGP / NOW",
+      "broadcaster_it_url": "https://sport.sky.it/motogp/calendario",
       "broadcast_type_it": "diretta",
-      "broadcast_time_it": "dalle 14:55",
+      "broadcast_time_it": "",
       "conflicts": [
         "Conflitto con MotoGP.com (solo data; ora non pubblicata): 2026-11-28",
         "Conflitto con MotoGP.com API ufficiale: 2026-11-28T15:00+01:00"
       ],
       "notes": "",
-      "sequence": 11,
+      "sequence": 12,
       "enabled": true,
       "stable_key": null,
       "uid": "3e0b0031b8d162dfb54e3210@motorsport-calendar"
@@ -9019,7 +9019,7 @@
       "broadcast_time_it": "dalle 15:15",
       "conflicts": [
         "Conflitto con Formula1.com (solo data; ora non pubblicata): 2026-11-28",
-        "Conflitto con Formula1.com: 2026-11-28T15:30+01:00"
+        "Conflitto con Jolpica/Ergast (fallback strutturato): 2026-11-28T15:30+01:00"
       ],
       "notes": "",
       "sequence": 10,
@@ -9051,7 +9051,7 @@
       "broadcast_time_it": "dalle 18:30",
       "conflicts": [
         "Conflitto con Formula1.com (solo data; ora non pubblicata): 2026-11-28",
-        "Conflitto con Formula1.com: 2026-11-28T19:00+01:00"
+        "Conflitto con Jolpica/Ergast (fallback strutturato): 2026-11-28T19:00+01:00"
       ],
       "notes": "",
       "sequence": 10,
