@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-11-29T20:36:38+00:00",
+  "updated_at": "2026-11-30T08:10:18+00:00",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -9109,16 +9109,16 @@
       "broadcaster_at_url": "https://www.tvinfo.de/tv-programm/servustv/29.11.2026",
       "broadcast_type_at": "diretta",
       "broadcast_time_at": "dalle 13:15",
-      "broadcaster_it": "TV8",
-      "broadcaster_it_url": "https://www.tv8.it/programmazione",
+      "broadcaster_it": "Sky Sport MotoGP / NOW",
+      "broadcaster_it_url": "https://sport.sky.it/motogp/calendario",
       "broadcast_type_it": "diretta",
-      "broadcast_time_it": "dalle 13:55",
+      "broadcast_time_it": "",
       "conflicts": [
         "Conflitto con MotoGP.com (solo data; ora non pubblicata): 2026-11-29",
         "Conflitto con MotoGP.com API ufficiale: 2026-11-29T14:00+01:00"
       ],
       "notes": "",
-      "sequence": 11,
+      "sequence": 12,
       "enabled": true,
       "stable_key": null,
       "uid": "d266d457d062428e019ca7d0@motorsport-calendar"
@@ -9147,7 +9147,7 @@
       "broadcast_time_it": "dalle 15:30",
       "conflicts": [
         "Conflitto con Formula1.com (solo data; ora non pubblicata): 2026-11-29",
-        "Conflitto con Formula1.com: 2026-11-29T17:00+01:00"
+        "Conflitto con Jolpica/Ergast (fallback strutturato): 2026-11-29T17:00+01:00"
       ],
       "notes": "",
       "sequence": 9,
@@ -9174,15 +9174,15 @@
       "broadcast_type_at": "diretta",
       "broadcast_time_at": "dalle 10:20",
       "broadcaster_it": "Sky Sport F1 / NOW",
-      "broadcaster_it_url": "https://programmi.sky.it/sport/motori/formula-1/dove-vedere-f1-abu-dhabi-programmazione",
+      "broadcaster_it_url": "https://sport.sky.it/formula-1/gp/2026/granpremio-abu-dhabi",
       "broadcast_type_it": "diretta",
-      "broadcast_time_it": "dalle 14:00",
+      "broadcast_time_it": "dalle 10:30",
       "conflicts": [
         "Conflitto con Formula1.com (solo data; ora non pubblicata): 2026-12-04",
         "Conflitto con Jolpica/Ergast (fallback strutturato): 2026-12-04T10:30+01:00"
       ],
       "notes": "",
-      "sequence": 9,
+      "sequence": 10,
       "enabled": true,
       "stable_key": null,
       "uid": "b2723beae76e0e98864fa8c4@motorsport-calendar"
@@ -9206,15 +9206,15 @@
       "broadcast_type_at": "diretta",
       "broadcast_time_at": "dalle 13:50",
       "broadcaster_it": "Sky Sport F1 / NOW",
-      "broadcaster_it_url": "https://programmi.sky.it/sport/motori/formula-1/dove-vedere-f1-abu-dhabi-programmazione",
+      "broadcaster_it_url": "https://sport.sky.it/formula-1/gp/2026/granpremio-abu-dhabi",
       "broadcast_type_it": "diretta",
-      "broadcast_time_it": "dalle 14:30",
+      "broadcast_time_it": "dalle 14:00",
       "conflicts": [
         "Conflitto con Formula1.com (solo data; ora non pubblicata): 2026-12-04",
         "Conflitto con Jolpica/Ergast (fallback strutturato): 2026-12-04T14:00+01:00"
       ],
       "notes": "",
-      "sequence": 10,
+      "sequence": 11,
       "enabled": true,
       "stable_key": null,
       "uid": "dc61d8151e38105571a44044@motorsport-calendar"
@@ -9238,7 +9238,7 @@
       "broadcast_type_at": "diretta",
       "broadcast_time_at": "dalle 11:15",
       "broadcaster_it": "Sky Sport F1 / NOW",
-      "broadcaster_it_url": "https://programmi.sky.it/sport/motori/formula-1/dove-vedere-f1-abu-dhabi-programmazione",
+      "broadcaster_it_url": "https://sport.sky.it/formula-1/gp/2026/granpremio-abu-dhabi",
       "broadcast_type_it": "diretta",
       "broadcast_time_it": "dalle 11:30",
       "conflicts": [
@@ -9270,7 +9270,7 @@
       "broadcast_type_at": "diretta",
       "broadcast_time_at": "dalle 14:55",
       "broadcaster_it": "Sky Sport F1 / NOW",
-      "broadcaster_it_url": "https://programmi.sky.it/sport/motori/formula-1/dove-vedere-f1-abu-dhabi-programmazione",
+      "broadcaster_it_url": "https://sport.sky.it/formula-1/gp/2026/granpremio-abu-dhabi",
       "broadcast_type_it": "diretta",
       "broadcast_time_it": "dalle 15:00",
       "conflicts": [
@@ -9302,7 +9302,7 @@
       "broadcast_type_at": "diretta",
       "broadcast_time_at": "dalle 13:25",
       "broadcaster_it": "Sky Sport F1 / NOW",
-      "broadcaster_it_url": "https://programmi.sky.it/sport/motori/formula-1/dove-vedere-f1-abu-dhabi-programmazione",
+      "broadcaster_it_url": "https://sport.sky.it/formula-1/gp/2026/granpremio-abu-dhabi",
       "broadcast_type_it": "diretta",
       "broadcast_time_it": "dalle 14:00",
       "conflicts": [
