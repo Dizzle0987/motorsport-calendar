@@ -15,7 +15,7 @@ from .discovery import discover_rounds, merge_rounds
 from .ics import render_calendar
 from .merge import deduplicate, merge_events
 from .model import Event
-from .official_epg import apply_official_epgs
+from .official_epg import apply_official_epgs, valid_sky_airtime
 from .parsers import (
     F1_BASE,
     F1_SOURCE,
@@ -276,7 +276,7 @@ def generate(root: Path = ROOT, *, online: bool = True, now: datetime | None = N
     # sporting start. A rescheduled session must be verified again.
     for event in automatic:
         old = previous_broadcasts.get(event.key)
-        if (old and old.start == event.start and old.broadcast_time_it
+        if (old and old.start == event.start and valid_sky_airtime(event, old.broadcast_time_it)
                 and "Sky Sport" in old.broadcaster_it and "Sky Sport" in event.broadcaster_it
                 and old.broadcaster_it_url.startswith((
                     "https://sport.sky.it/", "https://programmi.sky.it/",

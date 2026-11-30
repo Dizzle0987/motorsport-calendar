@@ -28,6 +28,8 @@ ORF e ServusTV: gli orari, il canale effettivo e la fonte già verificati vengon
 
 Sky/NOW: ogni aggiornamento cerca anche gli articoli completi dei palinsesti nelle sezioni ufficiali Sky Sport, usando circuito, località e nomi tradotti del paese, anche per GP senza una pagina preconfigurata. I programmi già verificati vengono conservati se la fonte è temporaneamente irraggiungibile e ricontrollati dal loro URL anche quando spariscono dalla homepage. La conservazione vale solo se la sessione mantiene data e ora: uno spostamento richiede una nuova verifica. Un articolo aggiornato può sostituire l'orario conservato. Gli errori di accesso sono registrati nei log del workflow. Le modifiche al generatore avviano automaticamente test, rigenerazione e pubblicazione, oltre al controllo periodico ogni 6 ore.
 
+Gli orari Sky sono controllati anche rispetto alla sessione sportiva: una diretta non può iniziare dopo la partenza o più di due ore prima. Le pagine sintetiche che elencano le sessioni hanno una tolleranza di soli 10 minuti (40 per il blocco Q1/Q2). La pagina sportiva ufficiale del GP, con singole righe datate per ogni sessione, viene consultata prima della pagina promozionale; l'articolo con il palinsesto completo resta prioritario per il pre-gara. I valori salvati che non superano questi controlli vengono scartati, anche durante un guasto della fonte. Nessun orario viene ricavato soltanto dall'orario sportivo: deve comparire anche in una fonte Sky.
+
 ```bash
 python -m venv .venv
 . .venv/bin/activate

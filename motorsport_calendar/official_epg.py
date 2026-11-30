@@ -452,6 +452,18 @@ def _sky_session_matches(event: Event, context: str) -> bool:
     return False
 
 
+def valid_sky_airtime(event: Event, value: str, *, lead_minutes: int = 120) -> bool:
+    """A live programme must start before the session, within its pre-show window."""
+    match = re.fullmatch(r"dalle ([01]\d|2[0-3]):([0-5]\d)", value)
+    if not event.is_timed or not match:
+        return False
+    minute = int(match[1]) * 60 + int(match[2])
+    # Airtimes currently store no separate broadcast date. Never reinterpret
+    # a much later time on the listed date as the previous night's pre-show.
+    lead = event.start_dt.hour * 60 + event.start_dt.minute - minute
+    return 0 <= lead <= lead_minutes
+
+
 def sky_time_for_event(event: Event, page: str) -> str:
     """Read a session time only from the dated official Sky guide text."""
     text = visible_text(page)
@@ -471,6 +483,11 @@ def sky_time_for_event(event: Event, page: str) -> str:
         segment = lowered[marker.end():end]
         time_matches = list(re.finditer(r"(?:ore|alle|dalle)\s+(\d{1,2})(?:[:.]([0-5]\d))?", segment))
         for time_index, time_match in enumerate(time_matches):
+            value = f"dalle {int(time_match.group(1)):02d}:{time_match.group(2) or '00'}"
+            # This page lists sessions, not long pre-shows. Reject inconsistent
+            # published times and nearby labels belonging to another session.
+            if not valid_sky_airtime(event, value, lead_minutes=40 if event.session == "Q2" else 10):
+                continue
             previous_end = time_matches[time_index - 1].end() if time_index else 0
             next_start = time_matches[time_index + 1].start() if time_index + 1 < len(time_matches) else len(segment)
             before = segment[max(previous_end, time_match.start() - 85):time_match.start()]
@@ -478,7 +495,7 @@ def sky_time_for_event(event: Event, page: str) -> str:
             if (_sky_session_matches(event, after)
                     or _sky_session_matches(event, before)
                     or _sky_session_matches(event, f"{before} {after}")):
-                return f"dalle {int(time_match.group(1)):02d}:{time_match.group(2) or '00'}"
+                return value
     return ""
 
 
@@ -489,6 +506,45 @@ def sky_guide_for_event(event: Event) -> str:
     for token, url in SKY_GUIDES.get(event.competition, {}).items():
         if token in value:
             return url
+    return ""
+
+
+def sky_round_page_for_event(event: Event) -> str:
+    guide = sky_guide_for_event(event).rsplit("/", 1)[-1]
+    if not guide:
+        return ""
+    token = re.sub(r"^dove-vedere-(?:orari-motogp-gp-|f1-)", "", guide)
+    token = re.sub(r"-programmazione$", "", token)
+    category = "formula-1" if event.competition == "Formula 1" else "motogp"
+    return f"https://sport.sky.it/{category}/gp/{event.start_dt.year}/granpremio-{token}"
+
+
+def sky_round_time_for_event(event: Event, page: str) -> str:
+    """Read one explicitly labelled dated session from the official race hub."""
+    labels = {
+        "FP1": r"prove libere 1", "Prove libere": r"prove libere 1",
+        "FP2": r"prove libere 2", "FP3": r"prove libere 3",
+        "Practice": r"(?:practice|pre-qualifiche)",
+        "Qualifiche": r"qualifiche(?: 1)?", "Q1": r"qualifiche(?: 1)?", "Q2": r"qualifiche(?: 1)?",
+        "Sprint": r"(?:sprint|sprint race)", "Sprint Qualifying": r"qualifiche sprint",
+        "Warm Up": r"warm up", "Gara": r"gara",
+    }
+    label = labels.get(event.session)
+    if not label:
+        return ""
+    for item in re.findall(r"<li\b[^>]*>(.*?)</li>", page, re.I | re.S):
+        text = visible_text(item).casefold()
+        match = re.fullmatch(
+            rf"{label}\s*:\s*(?:venerd[iì]|sabato|domenica)\s+(\d{{1,2}})"
+            rf"(?:\s+([a-zà]+))?\s+ore\s+(\d{{1,2}})[.:]([0-5]\d)", text,
+        )
+        if not match or int(match[1]) != event.start_dt.day:
+            continue
+        if ITALIAN_MONTHS.get(match[2] or "", event.start_dt.month) != event.start_dt.month:
+            continue
+        value = f"dalle {int(match[3]):02d}:{match[4]}"
+        if valid_sky_airtime(event, value, lead_minutes=40 if event.session == "Q2" else 10):
+            return value
     return ""
 
 
@@ -537,7 +593,9 @@ def sky_programme_time_for_event(event: Event, page: str) -> str:
             if "post" in pre_value or not minute - 120 <= pre_minute <= start:
                 break
             start = pre_minute
-        return f"dalle {start // 60:02d}:{start % 60:02d}"
+        value = f"dalle {start // 60:02d}:{start % 60:02d}"
+        if valid_sky_airtime(event, value):
+            return value
     return ""
 
 
@@ -594,6 +652,16 @@ def apply_sky_guides(events: list[Event], today: date) -> list[Event]:
             continue
         if "Sky Sport" not in event.broadcaster_it:
             continue
+        if event.broadcast_time_it and not valid_sky_airtime(event, event.broadcast_time_it):
+            logging.warning("Rejected inconsistent saved Sky airtime for %s %s: %s",
+                            event.grand_prix, event.session, event.broadcast_time_it)
+            event.broadcast_time_it = ""
+        round_url = sky_round_page_for_event(event)
+        round_time = sky_round_time_for_event(event, page(round_url)) if round_url else ""
+        if round_time and (not event.broadcast_time_it or event.broadcaster_it_url.startswith(SKY_F1)
+                          or event.broadcaster_it_url.startswith(SKY_MOTOGP)):
+            event.broadcast_time_it = round_time
+            event.broadcaster_it_url = round_url
         url = sky_guide_for_event(event)
         programme_time = sky_time_for_event(event, page(url)) if url else ""
         # A shorter marketing page must not replace a verified full programme

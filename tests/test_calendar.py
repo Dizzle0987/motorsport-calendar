@@ -23,6 +23,8 @@ from motorsport_calendar.official_epg import (
     sky_programme_articles,
     apply_sky_guides,
     sky_guide_for_event,
+    sky_round_time_for_event,
+    valid_sky_airtime,
 )
 from motorsport_calendar.parsers import (
     classify_session,
@@ -499,6 +501,67 @@ def test_sky_official_f1_guide_recognises_numbered_session_wording():
     assert [sky_time_for_event(item, page) for item in events] == [
         "dalle 19:30", "dalle 23:00", "dalle 18:30", "dalle 22:00", "dalle 21:00",
     ]
+
+
+ABU_DHABI_MARKETING = '''Venerdì 4 alle ore 14:00 la prima sessione di prove libere;
+    alle ore 14:30 le seconde prove libere. Sabato 5 alle ore 11:30 le ultime prove libere,
+    mentre alle ore 15:00 si terranno le qualifiche. Domenica 6 alle ore 14:00 la gara.'''
+ABU_DHABI_HUB = '''<ul>
+    <li>Prove Libere 1 : venerdì 4 ore 10:30</li>
+    <li>Prove Libere 2 : venerdì 4 ore 14:00</li>
+    <li>Prove Libere 3 : sabato 5 ore 11:30</li>
+    <li>Qualifiche 1 : sabato 5 ore 15:00</li>
+    <li>Qualifiche 2 : sabato 5 ore 15:25</li>
+    <li>Gara : domenica 6 ore 14:00</li></ul>'''
+
+
+def test_inconsistent_abu_dhabi_marketing_times_are_rejected():
+    fp1 = event(session="FP1", start="2026-12-04T10:30+01:00")
+    fp2 = event(session="FP2", start="2026-12-04T14:00+01:00")
+    assert sky_time_for_event(fp1, ABU_DHABI_MARKETING) == ""
+    assert sky_time_for_event(fp2, ABU_DHABI_MARKETING) == ""
+    assert sky_round_time_for_event(fp1, ABU_DHABI_HUB) == "dalle 10:30"
+    assert sky_round_time_for_event(fp2, ABU_DHABI_HUB) == "dalle 14:00"
+
+
+def test_sky_repairs_saved_bad_times_using_dated_official_hub(monkeypatch):
+    from motorsport_calendar import official_epg as epg
+    sessions = [
+        event(grand_prix="Abu Dhabi Grand Prix 2026", session="FP1", start="2026-12-04T10:30+01:00",
+              broadcaster_it="Sky Sport F1 / NOW", broadcast_time_it="dalle 14:00"),
+        event(grand_prix="Abu Dhabi Grand Prix 2026", session="FP2", start="2026-12-04T14:00+01:00",
+              broadcaster_it="Sky Sport F1 / NOW", broadcast_time_it="dalle 14:30"),
+    ]
+    def get(url):
+        if "/gp/2026/" in url:
+            return ABU_DHABI_HUB
+        if "programmi.sky.it" in url:
+            return ABU_DHABI_MARKETING
+        return ""
+    monkeypatch.setattr(epg, "_get", get)
+    epg.apply_sky_guides(sessions, date(2026, 11, 30))
+    assert [e.broadcast_time_it for e in sessions] == ["dalle 10:30", "dalle 14:00"]
+    assert all("/gp/2026/granpremio-abu-dhabi" in e.broadcaster_it_url for e in sessions)
+
+
+def test_bad_sky_airtime_is_not_retained_during_source_outage(monkeypatch):
+    from motorsport_calendar import official_epg as epg
+    candidate = event(grand_prix="Abu Dhabi Grand Prix 2026", session="FP1", start="2026-12-04T10:30+01:00",
+                      broadcaster_it="Sky Sport F1 / NOW", broadcast_time_it="dalle 14:00")
+    def unavailable(url):
+        raise OSError("offline")
+    monkeypatch.setattr(epg, "_get", unavailable)
+    epg.apply_sky_guides([candidate], date(2026, 11, 30))
+    assert candidate.broadcast_time_it == ""
+
+
+def test_sky_live_airtime_validation_does_not_invent_a_previous_broadcast_date():
+    candidate = event(start="2026-12-04T00:30+01:00")
+    assert not valid_sky_airtime(candidate, "dalle 23:30")
+    assert valid_sky_airtime(candidate, "dalle 00:00")
+    assert valid_sky_airtime(candidate, "dalle 00:30")
+    assert not valid_sky_airtime(candidate, "dalle 00:35")
+    assert not valid_sky_airtime(candidate, "dalle 20:00")
 
 
 def test_full_sky_programme_selects_race_preshow_not_other_classes_or_replays():
