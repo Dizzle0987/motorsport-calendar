@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-03T07:32:28+00:00",
+  "updated_at": "2026-12-04T20:55:42+00:00",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -9238,7 +9238,7 @@
       "broadcast_type_at": "diretta",
       "broadcast_time_at": "dalle 11:15",
       "broadcaster_it": "Sky Sport F1 / NOW",
-      "broadcaster_it_url": "https://sport.sky.it/formula-1/2026/12/02/f1-orari-gp-abu-dhabi-2026-yas-marina",
+      "broadcaster_it_url": "https://sport.sky.it/formula-1/2026/12/04/formula-1-orari-gp-abu-dhabi-2026",
       "broadcast_type_it": "diretta",
       "broadcast_time_it": "dalle 11:15",
       "conflicts": [
@@ -9270,7 +9270,7 @@
       "broadcast_type_at": "diretta",
       "broadcast_time_at": "dalle 14:55",
       "broadcaster_it": "Sky Sport F1 / NOW",
-      "broadcaster_it_url": "https://sport.sky.it/formula-1/2026/12/02/f1-orari-gp-abu-dhabi-2026-yas-marina",
+      "broadcaster_it_url": "https://sport.sky.it/formula-1/2026/12/04/formula-1-orari-gp-abu-dhabi-2026",
       "broadcast_type_it": "diretta",
       "broadcast_time_it": "dalle 14:30",
       "conflicts": [
@@ -9302,7 +9302,7 @@
       "broadcast_type_at": "diretta",
       "broadcast_time_at": "dalle 13:25",
       "broadcaster_it": "Sky Sport F1 / NOW",
-      "broadcaster_it_url": "https://sport.sky.it/formula-1/2026/12/02/f1-orari-gp-abu-dhabi-2026-yas-marina",
+      "broadcaster_it_url": "https://sport.sky.it/formula-1/2026/12/04/formula-1-orari-gp-abu-dhabi-2026",
       "broadcast_type_it": "diretta",
       "broadcast_time_it": "dalle 12:30",
       "conflicts": [
