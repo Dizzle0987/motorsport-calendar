@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_at": "2026-12-04T20:55:42+00:00",
+  "updated_at": "2026-12-06T20:36:59+00:00",
   "timezone": "Europe/Rome",
   "events": [
     {
@@ -9300,7 +9300,7 @@
       "broadcaster_at": "ORF 1 / ORF ON",
       "broadcaster_at_url": "https://tv.orf.at/program/orf1/index.html",
       "broadcast_type_at": "diretta",
-      "broadcast_time_at": "dalle 13:25",
+      "broadcast_time_at": "dalle 13:35",
       "broadcaster_it": "Sky Sport F1 / NOW",
       "broadcaster_it_url": "https://sport.sky.it/formula-1/2026/12/04/formula-1-orari-gp-abu-dhabi-2026",
       "broadcast_type_it": "diretta",
@@ -9310,7 +9310,7 @@
         "Conflitto con Jolpica/Ergast (fallback strutturato): 2026-12-06T14:00+01:00"
       ],
       "notes": "",
-      "sequence": 10,
+      "sequence": 11,
       "enabled": true,
       "stable_key": null,
       "uid": "31dc3d18ba1eedc403be48b5@motorsport-calendar"
